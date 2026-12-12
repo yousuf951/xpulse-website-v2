@@ -1,0 +1,41 @@
+# Render Blueprint for the X Pulse website (static site, no server).
+# Build: npm run build (no dependencies to install). Publish: dist/.
+# The headers below apply to every path. The Content-Security-Policy allows only this site's own files,
+# plus the Owner Assistant form endpoint; the one inline script is allowed by its hash
+# (scripts/check.mjs fails the build if the script changes and this hash is not updated).
+services:
+  - type: web
+    name: xpulse-website-v2
+    runtime: static
+    buildCommand: npm run check
+    staticPublishPath: dist
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://owner-assistant.com; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000; includeSubDomains
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /js/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    routes:
+      - type: rewrite
+        source: /index.html
+        destination: /

@@ -1,0 +1,104 @@
+/* Inner pages: services, pricing, Owner Assistant, referrals, about, contact and 404. */
+
+/* page header with a picture beside it */
+.pgh.duo h1{font-size:clamp(44px,6.2vw,100px);max-width:none}
+.pgh.duo .container{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:end}
+.pgh .pic{aspect-ratio:4/5;max-height:620px}
+.pgh .pic img{animation:fade 1.4s var(--ease) .3s both}
+.pgh .oa-logo{display:block;width:min(220px,60%);height:auto;margin:0 0 6px;animation:fade 1.2s var(--ease) .2s both}
+
+/* four short rules or facts */
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(32px,4vw,48px)}
+.rules>div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);padding:22px;display:grid;gap:8px;align-content:start}
+.rules b{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--acc)}
+.rules h3{font-size:19px;font-weight:500;letter-spacing:-.025em}
+.rules p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* service areas: one block per area, anchored for the menu and footer links */
+.areas{display:grid;gap:0;border-top:1px solid var(--line2)}
+.area{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:12px clamp(20px,3vw,48px);padding:clamp(28px,3.4vw,48px) 0;border-bottom:1px solid var(--line2);scroll-margin-top:100px}
+.area .no{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:12px}
+.area h3{font-size:clamp(34px,4.4vw,68px);font-weight:500;letter-spacing:-.05em;line-height:.98}
+.area h3 em{color:var(--acc)}
+.area .txt p{margin:0 0 16px;color:var(--muted);font-size:17px;max-width:52ch}
+.area ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.area li{font-family:var(--mono);font-size:11.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line2)}
+.area .from{display:block;margin-top:16px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--fg)}
+.anchor{display:block;position:relative;top:-100px;visibility:hidden}
+
+/* words beside a picture */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:center}
+.split.flip>:first-child{order:2}
+.split h2{margin-top:22px}
+.split .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.split .frame{aspect-ratio:4/3}
+.split .frame.tall{aspect-ratio:4/5}
+.pair{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.pair .frame{aspect-ratio:auto;height:100%;min-height:340px}
+
+/* cards with a colour bar */
+.svcp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.svcp>div,.svcp>a{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);padding:24px;display:grid;gap:10px;align-content:start;position:relative;overflow:hidden;transition:transform .5s var(--ease),border-color .3s}
+.svcp>*::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--flame)}
+.svcp>a:hover{transform:translateY(-4px);border-color:var(--line2)}
+.svcp h3{font-size:21px;font-weight:500;letter-spacing:-.03em}
+.svcp .from{font-size:clamp(28px,2.6vw,38px);font-weight:500;letter-spacing:-.05em;line-height:1}
+.svcp .from small{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px;font-weight:400}
+.svcp p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* package comparison */
+.plans{margin-top:clamp(40px,5vw,64px);overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-m);background:var(--panel)}
+.plans table{width:100%;border-collapse:collapse;min-width:680px}
+.plans th,.plans td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:top}
+.plans thead th{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--bg2)}
+.plans thead th.pop{color:var(--flame-ink);background:var(--flame)}
+.plans tbody th{font-weight:500;color:var(--fg);width:34%}
+.plans td.pop{background:rgba(255,80,26,.06)}
+.plans tbody tr:last-child>*{border-bottom:0}
+.plans .y{color:var(--acc);font-family:var(--mono)}.plans .n{color:var(--dim);font-family:var(--mono)}
+.note{color:var(--muted);font-size:14px;margin:16px 0 0;max-width:80ch}
+
+/* next three steps */
+.next3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:n3}
+.next3>div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);padding:24px;counter-increment:n3}
+.next3>div::before{content:counter(n3,decimal-leading-zero);display:block;font-family:var(--mono);font-size:12px;color:var(--acc);margin-bottom:28px}
+.next3 h3{font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.035em;margin-bottom:10px}
+.next3 p{margin:0;color:var(--muted);font-size:15px}
+
+/* contact page */
+.cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.ways{display:grid;gap:10px;margin-top:22px}
+.way{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 16px}
+.way>i{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:18px;background:var(--flame);color:var(--flame-ink)}
+.way>i .ic{width:20px;height:20px}
+.way b{display:block;font-size:15px;font-weight:500}
+.way span,.way a{color:var(--muted);font-size:14.5px;overflow-wrap:anywhere}
+.way a{text-decoration:underline;text-underline-offset:3px}.way a:hover{color:var(--fg)}
+.way button{background:transparent;border:1px solid var(--line2);color:var(--fg);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;min-height:38px;transition:border-color .2s}
+.way button:hover{border-color:var(--fg)}
+.cgrid .socials{margin-top:20px}
+.visit{margin-top:22px;aspect-ratio:16/10}
+
+/* referral terms */
+.terms .q button{font-size:clamp(18px,1.7vw,22px)}
+
+/* about: two short statements */
+.lead{font-size:clamp(26px,3.4vw,52px);font-weight:500;letter-spacing:-.04em;line-height:1.08;max-width:24ch;margin:22px 0 0}
+.lead em{font-family:var(--serif);font-style:italic;font-weight:400}
+
+/* 404 */
+.nf{min-height:70vh;display:flex;align-items:center}
+
+@media(max-width:1000px){
+ .pgh.duo .container,.split,.cgrid{grid-template-columns:1fr}
+ .split.flip>:first-child{order:0}
+ .pgh .pic{aspect-ratio:16/10;max-height:none}
+ .rules,.svcp{grid-template-columns:1fr 1fr}
+ .area{grid-template-columns:36px minmax(0,1fr)}.area .txt{grid-column:2}
+ .next3{grid-template-columns:1fr}
+ .pair{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .rules,.svcp{grid-template-columns:1fr}
+ .way{grid-template-columns:46px minmax(0,1fr)}.way button{grid-column:1/-1}
+}
