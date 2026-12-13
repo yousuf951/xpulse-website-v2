@@ -1,51 +1,86 @@
 ---
 title: Services · Websites, local SEO, photo, video, social and ads · X Pulse
-description: One team for your everyday marketing: websites and local search, photography and video, social media, advertising, retention, brand and print, and booking, gift card and POS setup.
+description: One team for your everyday marketing: every kind of website, local SEO, photography and video, social media, advertising, retention, brand and print, and booking, gift card and POS setup.
 nav: services
-css: pages
+css: pages, services
 js: forms
 cta: #audit
 ---
-<section class="pgh duo"><div class="container">
-<div>
+<section class="pgh svc-head"><div class="container">
 <p class="tag">Services</p>
-<h1><span class="l"><span>One team for</span></span><span class="l" style="--i:1"><span>your <em>everyday</em></span></span><span class="l" style="--i:2"><span>marketing.</span></span></h1>
+<h1><span class="l"><span>One team for your</span></span><span class="l" style="--i:1"><span><em>everyday</em> marketing.</span></span></h1>
 <p class="sub">Build a stronger online presence with original content, useful websites, and campaigns that give customers a clear next step.</p>
-<div class="cta-row"><a class="btn btn-primary" href="#audit">Free online audit</a><a class="btn btn-ghost" href="/pricing">Compare packages</a></div>
-</div>
-<div class="frame pic"><div class="bar"><i></i><i></i><i></i><span>photo · video · social</span></div>{{ img name="drink" alt="A drink being poured at a bar" sizes="(max-width:1000px) 92vw, 42vw" loading="eager" priority="high" }}</div>
+<nav class="jump" aria-label="Jump to a service">{{ jumps }}</nav>
 </div></section>
 
-<section style="padding-top:clamp(24px,4vw,56px)"><div class="container">
-<header class="sh rv"><p class="eyebrow">Where we can help</p><h2>From the first search to <em>the next visit.</em></h2><p class="sub">Eight services under one roof. Take one, or let them work together in a monthly package.</p></header>
-<div class="areas">
-<article class="area rv" id="websites"><span class="no">01</span><h3>Websites</h3><div class="txt"><p>Website design and upkeep that keeps hours, services and contact links easy to find, and sends visitors straight to booking, ordering or calling.</p><ul><li>Design and build</li><li>Updates and upkeep</li><li>Clear calls to action</li></ul><span class="from">Premium builds from $3,000 · care from $99/month</span></div></article>
-<article class="area rv" id="local-seo"><span class="no">02</span><h3>Local SEO</h3><div class="txt"><p>Show up when nearby customers search. We keep your business profiles and listings current across the places customers look.</p><ul><li>Local search</li><li>Business profile management</li><li>Hours, links and locations</li></ul></div></article>
-<article class="area rv" id="photo-video"><span class="no">03</span><h3>Photo &amp; <em>video</em></h3><div class="txt"><p>Show the work, the space and the people customers will meet. We plan shoots around what a customer needs to see before deciding to visit, order or ask for a quote.</p><ul><li>On-site photography</li><li>Short-form video</li><li>Content for site, profiles and social</li></ul><span class="from">Full-day shoots in Growth and Performance</span></div></article>
-<article class="area rv" id="social"><span class="no">04</span><h3>Social media</h3><div class="txt"><p>Social planning and publishing on Facebook, Instagram and TikTok, with influencer coordination when it’s included in your scope.</p><ul><li>Planning and publishing</li><li>Reels and stories</li><li>TikTok content</li><li>Influencer coordination</li></ul></div></article>
-<article class="area rv" id="ads"><span class="no">05</span><h3>Advertising</h3><div class="txt"><p>Ad planning and management on the channels we agree on, with reporting that separates signs of interest from the results you can verify.</p><ul><li>Campaign planning</li><li>Ad management</li><li>Reporting</li></ul><span class="from">Ad budgets are listed separately in your proposal</span></div></article>
-<article class="area rv" id="retention"><span class="no">06</span><h3>Retention</h3><div class="txt"><p>Bring customers back with email, SMS, loyalty and gift card support when they fit your goals, plus help with relevant third-party platforms.</p><ul><li>Email and SMS</li><li>Loyalty and gift cards</li><li>Customer review support</li><li>Third-party platforms</li></ul></div></article>
-<article class="area rv" id="brand"><span class="no">07</span><h3>Brand &amp; print</h3><div class="txt"><p>Brand identity, menus, signage and print design that look like the same business everywhere a customer meets you.</p><ul><li>Brand identity</li><li>Menus</li><li>Signage and print</li></ul><span class="from">Menu design from $500</span></div></article>
-<article class="area rv" id="setup"><span class="no">08</span><h3>Setup</h3><div class="txt"><p>Booking, gift card and POS setup, each scoped separately, so the next step works the moment a customer is ready.</p><ul><li>Booking</li><li>Gift cards</li><li>POS</li></ul><span class="from">Scoped separately from monthly packages</span></div></article>
+<section class="svc-grid" aria-label="Our services"><div class="container">
+<div class="bento">
+
+<article class="tile t-web rv" id="websites" data-play>
+<div class="vis vis-web">{{ cycle types="biz, menu, booking, store" }}</div>
+<div class="tx">
+<span class="no">01</span>
+<h2>Websites for <em>every ambition.</em></h2>
+<p>Business sites, menus, bookings, online stores and customer portals, designed, built and kept up to date.</p>
+<ul class="chips cyc-l"><li style="--n:0">Business</li><li style="--n:1">Restaurant &amp; menu</li><li style="--n:2">Booking</li><li style="--n:3">Online store</li></ul>
+<a class="link" href="#sites">See every kind of site</a>
+</div>
+</article>
+
+<article class="tile t-seo rv" id="local-seo" data-play style="--d:.05s">
+<div class="vis"><div class="mk mk-seo">
+<div class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="typ">open now near me</span></div>
+<div class="res"><div class="r you"><i class="pin"></i><div><b>Your business</b><span class="st">★★★★★</span></div><em>Open</em></div><div class="r a"><i></i><div><span class="sk hi" style="--w:62%"></span><span class="sk" style="--w:40%"></span></div></div><div class="r b"><i></i><div><span class="sk hi" style="--w:52%"></span><span class="sk" style="--w:34%"></span></div></div></div>
+</div></div>
+<div class="tx"><span class="no">02</span><h3>Local SEO</h3><p>Show up when nearby customers search, with profiles, hours and links kept current.</p><ul class="chips"><li>Search</li><li>Business profiles</li><li>Listings</li></ul></div>
+</article>
+
+<article class="tile t-pho rv" id="photo-video" data-play style="--d:.1s">
+<div class="vis vis-pho"><div class="mk mk-pho">{{ img name="hibachi" alt="" sizes="(max-width:1000px) 92vw, 24vw" }}<i class="vf a"></i><i class="vf b"></i><i class="vf c"></i><i class="vf d"></i><b class="rec">REC</b><i class="focus"></i><i class="flash"></i><span class="tc">Shot 3 of 8</span></div></div>
+<div class="tx"><span class="no">03</span><h3>Photo &amp; video</h3><p>On-site shoots planned around what a customer needs to see before they visit, order or ask for a quote.</p><ul class="chips"><li>On-site photography</li><li>Short-form video</li></ul></div>
+</article>
+
+<article class="tile t-soc rv" id="social" data-play>
+<div class="vis"><div class="mk mk-soc"><div class="phone"><div class="hd"><i class="av"></i><span class="sk hi" style="--w:46%"></span></div><div class="feed">{{ img name="food" max="480" alt="" }}{{ img name="drink" max="480" alt="" }}{{ img name="lounge" max="480" alt="" }}{{ img name="kitchen" max="480" alt="" }}{{ img name="dining" max="480" alt="" }}{{ img name="hibachi" max="480" alt="" }}</div></div><i class="heart">♥</i><i class="heart h2">♥</i></div></div>
+<div class="tx"><span class="no">04</span><h3>Social media</h3><p>Planning and publishing on Facebook, Instagram and TikTok, with reels, stories and influencers.</p></div>
+</article>
+
+<article class="tile t-ads rv" id="ads" data-play style="--d:.05s">
+<div class="vis"><div class="mk mk-ads"><div class="ad"><div class="ph">{{ img name="drink" max="480" alt="" }}</div><span class="spon">Sponsored</span><span class="sk hi" style="--w:80%"></span><span class="sk" style="--w:56%"></span><b class="pb">Book now</b></div><svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 9-6.5 1.5L17 20l-3 1.5-4-7.5L5 18z"/></svg><div class="bars"><i style="--h:30%"></i><i style="--h:48%"></i><i style="--h:40%"></i><i style="--h:66%"></i><i style="--h:84%"></i></div></div></div>
+<div class="tx"><span class="no">05</span><h3>Advertising</h3><p>Ads on the channels we agree on, sending people straight to book, order or call.</p></div>
+</article>
+
+<article class="tile t-ret rv" id="retention" data-play style="--d:.1s">
+<div class="vis"><div class="mk mk-ret"><div class="bub b1">Your booking is confirmed.</div><div class="bub b2">A thank-you treat on your next visit.</div><div class="loyal"><span>Loyalty</span><div class="stamps">{{ stamps }}</div></div></div></div>
+<div class="tx"><span class="no">06</span><h3>Retention</h3><p>Bring customers back with email, SMS, loyalty, gift cards and review support.</p></div>
+</article>
+
+<article class="tile t-brd rv" id="brand" data-play style="--d:.15s">
+<div class="vis"><div class="mk mk-brd"><div class="spec"><b class="aa">Aa</b><b class="aa s">Aa</b></div><div class="sw"><i style="--c:#0a0a0b;--n:0"></i><i style="--c:#ff501a;--n:1"></i><i style="--c:#f3f1ec;--n:2"></i><i style="--c:#7a2e12;--n:3"></i></div><div class="menu-card"><b>Menu</b><span class="sk" style="--w:80%"></span><span class="sk" style="--w:64%"></span><span class="sk" style="--w:72%"></span></div></div></div>
+<div class="tx"><span class="no">07</span><h3>Brand &amp; print</h3><p>Identity, menus, signage and print that look like one business everywhere.</p></div>
+</article>
+
+<article class="tile t-set rv" id="setup" data-play style="--d:.2s">
+<div class="vis"><div class="mk mk-set"><div class="gift"><span>Gift card</span><i class="chip"></i><b>X</b></div><div class="rcpt"><span class="sk" style="--w:70%"></span><span class="sk" style="--w:50%"></span><span class="sk" style="--w:62%"></span><span class="sk hi" style="--w:40%"></span><i class="ok">Paid ✓</i></div></div></div>
+<div class="tx"><span class="no">08</span><h3>Setup</h3><p>Booking, gift card and POS setup, each scoped on its own so the next step just works.</p></div>
+</article>
+
 </div>
 </div></section>
 
-<section class="light"><div class="container split">
-<div class="rv">
-<p class="eyebrow">Photography &amp; video</p>
-<h2>Show customers what it’s like <em>to visit.</em></h2>
-<p class="sub">Show the work, the space, and the people customers will meet. We plan shoots around what a customer needs to see before deciding to visit, order, or ask for a quote, then prepare the content for your website, profiles and social channels.</p>
-<div class="acts"><a class="btn btn-primary" href="#audit">Plan a shoot</a><a class="btn btn-ghost" href="/pricing">See packages</a></div>
+<section id="sites" class="light sites"><div class="container">
+<header class="sh rv"><p class="eyebrow">Websites</p><h2>A website for <em>every ambition.</em></h2><p class="sub">Whatever you need customers to do next, we design and build the site for it, then keep it current.</p></header>
+<div class="site-grid">
+<article class="site rv" data-play>{{ win type="biz" }}<h3>Business websites</h3><p>A clear home for your business: what you do, why people choose you, and how to reach you.</p></article>
+<article class="site rv" data-play style="--d:.05s">{{ win type="menu" }}<h3>Restaurant &amp; menu sites</h3><p>Menus that read well on a phone, with hours, directions and ordering up front.</p></article>
+<article class="site rv" data-play style="--d:.1s">{{ win type="booking" }}<h3>Booking &amp; appointments</h3><p>Customers pick a time and book without calling.</p></article>
+<article class="site rv" data-play style="--d:.15s">{{ win type="store" }}<h3>Online stores &amp; ordering</h3><p>Products, gift cards and orders, paid for online.</p></article>
+<article class="site rv" data-play>{{ win type="landing" }}<h3>Landing pages</h3><p>One offer and one action, built for an ad, a launch or a season.</p></article>
+<article class="site rv" data-play style="--d:.05s">{{ win type="locations" }}<h3>Multi-location sites</h3><p>Every location with its own hours, map and page.</p></article>
+<article class="site rv" data-play style="--d:.1s">{{ win type="gallery" }}<h3>Portfolios &amp; galleries</h3><p>Show the work: photos, projects and the space itself.</p></article>
+<article class="site rv" data-play style="--d:.15s">{{ win type="portal" }}<h3>Web apps &amp; portals</h3><p>Customer portals, dashboards and tools that fit how you work.</p></article>
 </div>
-<div class="pair rv" style="--d:.1s">
-<div class="frame">{{ img name="food" alt="A sushi and sashimi platter shot from above" sizes="(max-width:1000px) 92vw, 26vw" }}</div>
-<div class="frame">{{ img name="kitchen" alt="A bright, modern kitchen interior" sizes="(max-width:1000px) 92vw, 20vw" }}</div>
-</div>
-</div></section>
-
-<section class="light" style="padding-top:0"><div class="container">
-<header class="sh rv"><p class="eyebrow">How it fits together</p><h2>Pick a package, or <em>one project.</em></h2><p class="sub">Monthly packages bundle the everyday work. Websites, menus, brand and setup can also be scoped on their own.</p></header>
-{{ packs }}
+<div class="sites-foot rv"><p>Not sure which you need? The free audit starts with how customers find you today.</p><div class="acts"><a class="btn btn-primary" href="#audit">Free online audit</a><a class="btn btn-ghost" href="/pricing">See pricing</a></div></div>
 </div></section>
 
 {{ cta }}

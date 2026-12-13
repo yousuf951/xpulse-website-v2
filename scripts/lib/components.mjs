@@ -80,7 +80,7 @@ ${socials({ cls: 'socials ft-soc' })}
 </ul></div>
 </div>
 <div class="ft-bot"><span>© ${new Date().getFullYear()} ${esc(site.legal)} · ${esc(site.locality)}, Massachusetts</span><span class="ft-links"><a href="/referrals#terms">Referral terms</a><a href="#top">Back to top ↑</a></span></div>
-</div><div class="ft-word" aria-hidden="true">X Pulse</div></footer>
+</div></footer>
 <div class="mbar" id="mbar"><a class="btn call" href="${site.phoneHref}">Call us</a><a class="btn btn-primary" href="${page.cta || '/contact#audit'}">Free audit</a></div>`;
   }
 
@@ -118,7 +118,7 @@ ${field('name', 'Name', { req: true, max: 120, auto: 'name' })}
 ${field('email', 'Work email', { type: 'email', req: true, max: 200, auto: 'email' })}
 ${field('business', 'Business name', { auto: 'organization' })}
 ${field('website', 'Website or public profile', { req: true, max: 300, ph: 'yourbusiness.com or a social link', auto: 'url' })}
-<label class="f full">Package<select name="package" data-into-message><option value="">Not sure yet</option>${site.packages.map((p) => `<option value="${p.id}">${esc(p.name)} · $${p.price}/month</option>`).join('')}<option value="project">A single project</option></select></label>
+<label class="f full">Package<select name="package" data-into-message><option value="">Not sure yet</option>${site.packages.map((p) => `<option value="${p.id}">${esc(p.name)} package</option>`).join('')}<option value="project">A single project</option></select></label>
 ${area('What would you like to improve?', 'More bookings? A newer website? Tell us where customers drop off.')}
 ${honey}
 ${submit('Send my audit request')}
@@ -177,5 +177,50 @@ ${socials({ cls: 'socials cta-soc' })}
       .join('')}</div></div>`;
   }
 
-  return { img, icon: (a) => icon(a.id || 'whatsapp', +(a.size || 18)), socials, socialrows, nav, footer, svclist, packs, cta, wall, form: ({ kind }) => forms[kind]() };
+  // ---- miniature websites, drawn in HTML and CSS (services page) ----
+  // Each kind of site gets a small, looping screen; win() puts one in a browser window, cycle() rotates several.
+  const pic = (name) => img({ name, max: '480', alt: '' });
+  const sk = (w, cls = '') => `<span class="sk${cls ? ` ${cls}` : ''}" style="--w:${w}"></span>`;
+  const screens = {
+    biz: () => `<div class="nv"><i class="dot"></i>${sk('18%', 'hi')}<i class="sp"></i>${sk('9%')}${sk('9%')}<b class="pb">Contact</b></div>
+<div class="hero"><div class="ht">${sk('92%', 'hi big')}${sk('70%', 'hi big')}${sk('84%')}${sk('60%')}<b class="pb">Get a quote</b></div><div class="ph">${pic('office')}</div></div>
+<div class="row3"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></div>`,
+    menu: () => `<div class="ban">${pic('food')}<b>Menu</b></div>
+<div class="tabs"><i></i><i></i><i></i><b></b></div>
+<ul>${[['62%', '1'], ['48%', '2'], ['56%', '3'], ['40%', '4']].map(([w, n]) => `<li style="--n:${n}">${sk(w, 'hi')}<em></em>${sk('2.6em')}</li>`).join('')}</ul>`,
+    booking: () => `<div class="cal">${'<i class="h"></i>'.repeat(7)}${Array.from({ length: 28 }, (_, i) => `<i${i < 3 ? ' class="off"' : i === 17 ? ' class="pick"' : ''}></i>`).join('')}</div>
+<div class="slots"><i></i><i></i><i class="go"></i><i></i><b class="pb">Book</b></div><b class="ok">Booked ✓</b>`,
+    store: () => `<div class="nv"><i class="dot"></i>${sk('16%', 'hi')}<i class="sp"></i>${sk('8%')}<i class="cart"><b>1</b></i></div>
+<div class="grid">${['drink', 'food', 'kitchen', 'hibachi', 'dining', 'lounge'].map((n, i) => `<div class="p${i === 1 ? ' add' : ''}"><div class="ph">${pic(n)}</div>${sk('70%')}</div>`).join('')}</div>`,
+    landing: () => `<p class="kick">Limited offer</p>${sk('76%', 'hi big')}${sk('58%', 'hi big')}${sk('64%')}
+<div class="form"><i><u></u></i><b class="pb">Claim it</b></div><div class="logos">${sk('3em')}${sk('3em')}${sk('3em')}${sk('3em')}</div>`,
+    locations: () => `<div class="map"><i class="rd"></i><i class="rd v"></i><i class="pin" style="--x:22%;--y:30%;--n:0"></i><i class="pin" style="--x:60%;--y:52%;--n:1"></i><i class="pin" style="--x:38%;--y:70%;--n:2"></i></div>
+<ul>${[0, 1, 2].map((n) => `<li style="--n:${n}"><i></i><div>${sk('80%', 'hi')}${sk('55%')}</div></li>`).join('')}</ul>`,
+    gallery: () => `<div class="mas">${['food', 'lounge', 'drink', 'kitchen', 'hibachi', 'office', 'dining', 'planning', 'food'].map(pic).join('')}</div>`,
+    portal: () => `<div class="side"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<div class="main"><div class="nv">${sk('30%', 'hi')}<i class="sp"></i><i class="av"></i></div>
+<div class="kpis">${[0, 1, 2].map(() => `<div>${sk('50%')}${sk('70%', 'hi big')}</div>`).join('')}</div>
+<svg class="ch" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path class="ar" d="M0 80 L40 70 L80 74 L120 52 L160 58 L200 36 L240 42 L300 18 L300 100 L0 100Z"/><path class="ln" d="M0 80 L40 70 L80 74 L120 52 L160 58 L200 36 L240 42 L300 18" vector-effect="non-scaling-stroke"/></svg></div>`
+  };
+  const SCREEN_URL = { biz: 'yourbusiness.com', menu: 'yourrestaurant.com/menu', booking: 'yourstudio.com/book', store: 'yourshop.com', landing: 'yourbrand.com/offer', locations: 'yourbrand.com/locations', gallery: 'yourstudio.com/work', portal: 'app.yourbusiness.com' };
+  const screen = (type, n = '') => `<div class="scr s-${type}"${n !== '' ? ` style="--n:${n}"` : ''}>${screens[type]()}</div>`;
+  const bar = (url) => `<div class="wb"><i></i><i></i><i></i><span>${esc(url)}</span></div>`;
+
+  // One kind of site in a browser window.
+  function win({ type }) {
+    if (!screens[type]) throw new Error(`No screen "${type}"`);
+    return `<div class="win" aria-hidden="true">${bar(SCREEN_URL[type])}${screen(type)}</div>`;
+  }
+  // Several kinds of site taking turns in one window (the Websites tile).
+  function cycle({ types }) {
+    const list = types.split(/\s*,\s*/);
+    return `<div class="win cyc" aria-hidden="true" style="--count:${list.length}"><div class="wb"><i></i><i></i><i></i><span class="urls">${list.map((t, n) => `<em style="--n:${n}">${esc(SCREEN_URL[t])}</em>`).join('')}</span></div><div class="stack">${list.map((t, n) => screen(t, n)).join('')}</div></div>`;
+  }
+
+  // Jump links to each service tile (services page header).
+  const jumps = () => site.services.map((x, i) => `<a href="#${x.id}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(x.label)}</a>`).join('');
+  // Six loyalty stamps that fill in turn.
+  const stamps = () => Array.from({ length: 6 }, (_, n) => `<i style="--n:${n}"></i>`).join('');
+
+  return { jumps, stamps, win, cycle, img, icon: (a) => icon(a.id || 'whatsapp', +(a.size || 18)), socials, socialrows, nav, footer, svclist, packs, cta, wall, form: ({ kind }) => forms[kind]() };
 }

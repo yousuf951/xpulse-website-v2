@@ -15,46 +15,164 @@
   "formEndpoint": "https://owner-assistant.com/api/site/inquiry",
   "ownerAssistantUrl": "https://owner-assistant.com/",
   "nav": [
-    { "id": "services", "label": "Services", "href": "/services" },
-    { "id": "pricing", "label": "Pricing", "href": "/pricing" },
-    { "id": "owner-assistant", "label": "Owner Assistant", "href": "/owner-assistant" },
-    { "id": "referrals", "label": "Referrals", "href": "/referrals" },
-    { "id": "about", "label": "About", "href": "/about" }
+    {
+      "id": "services",
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "id": "pricing",
+      "label": "Pricing",
+      "href": "/pricing"
+    },
+    {
+      "id": "owner-assistant",
+      "label": "Owner Assistant",
+      "href": "/owner-assistant"
+    },
+    {
+      "id": "referrals",
+      "label": "Referrals",
+      "href": "/referrals"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "href": "/about"
+    }
   ],
   "social": [
-    { "id": "instagram", "label": "Instagram", "handle": "@xpulsecreative", "href": "https://instagram.com/xpulsecreative/", "what": "Photos, reels and stories" },
-    { "id": "tiktok", "label": "TikTok", "handle": "@xpulsecreative", "href": "https://tiktok.com/@xpulsecreative", "what": "Short-form video" },
-    { "id": "facebook", "label": "Facebook", "handle": "xpulsecreative", "href": "https://facebook.com/xpulsecreative", "what": "Posts, events and updates" },
-    { "id": "youtube", "label": "YouTube", "handle": "@xpulsecreative", "href": "https://youtube.com/@xpulsecreative", "what": "Longer videos" },
-    { "id": "linkedin", "label": "LinkedIn", "handle": "X Pulse Creative", "href": "https://www.linkedin.com/company/xpulsecreative", "what": "Company news" },
-    { "id": "x", "label": "X", "handle": "@xpulsecreative", "href": "https://x.com/xpulsecreative", "what": "Quick updates" },
-    { "id": "whatsapp", "label": "WhatsApp", "handle": "Message X Pulse", "href": "https://wa.me/message/JACEX3E7ET6FD1", "what": "Ask us a question directly" }
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "handle": "@xpulsecreative",
+      "href": "https://instagram.com/xpulsecreative/",
+      "what": "Photos, reels and stories"
+    },
+    {
+      "id": "tiktok",
+      "label": "TikTok",
+      "handle": "@xpulsecreative",
+      "href": "https://tiktok.com/@xpulsecreative",
+      "what": "Short-form video"
+    },
+    {
+      "id": "facebook",
+      "label": "Facebook",
+      "handle": "xpulsecreative",
+      "href": "https://facebook.com/xpulsecreative",
+      "what": "Posts, events and updates"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "handle": "@xpulsecreative",
+      "href": "https://youtube.com/@xpulsecreative",
+      "what": "Longer videos"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "handle": "X Pulse Creative",
+      "href": "https://www.linkedin.com/company/xpulsecreative",
+      "what": "Company news"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "handle": "@xpulsecreative",
+      "href": "https://x.com/xpulsecreative",
+      "what": "Quick updates"
+    },
+    {
+      "id": "whatsapp",
+      "label": "WhatsApp",
+      "handle": "Message X Pulse",
+      "href": "https://wa.me/message/JACEX3E7ET6FD1",
+      "what": "Ask us a question directly"
+    }
   ],
   "services": [
-    { "id": "websites", "label": "Websites", "pts": "Design and upkeep · Premium builds from $3,000 · Care from $99 a month" },
-    { "id": "local-seo", "label": "Local SEO", "pts": "Search visibility · Business profiles · Hours, links and locations kept current" },
-    { "id": "photo-video", "label": "Photo & video", "pts": "On-site shoots · Short-form video · Content made for your site and social" },
-    { "id": "social", "label": "Social media", "pts": "Planning and publishing · Reels and stories · TikTok content" },
-    { "id": "ads", "label": "Advertising", "pts": "Ad planning and management · Agreed channels · Clear reporting" },
-    { "id": "retention", "label": "Retention", "pts": "Email and SMS · Loyalty and gift cards · Customer review support" },
-    { "id": "brand", "label": "Brand & print", "pts": "Brand identity · Menus from $500 · Signage and print design" },
-    { "id": "setup", "label": "Setup", "pts": "Booking · Gift cards · POS, each scoped separately" }
+    {
+      "id": "websites",
+      "label": "Websites",
+      "pts": "Business sites, bookings, shops and portals · Design and upkeep"
+    },
+    {
+      "id": "local-seo",
+      "label": "Local SEO",
+      "pts": "Search visibility · Business profiles · Hours, links and locations kept current"
+    },
+    {
+      "id": "photo-video",
+      "label": "Photo & video",
+      "pts": "On-site shoots · Short-form video · Content made for your site and social"
+    },
+    {
+      "id": "social",
+      "label": "Social media",
+      "pts": "Planning and publishing · Reels and stories · TikTok content"
+    },
+    {
+      "id": "ads",
+      "label": "Advertising",
+      "pts": "Ad planning and management · Agreed channels · Clear reporting"
+    },
+    {
+      "id": "retention",
+      "label": "Retention",
+      "pts": "Email and SMS · Loyalty and gift cards · Customer review support"
+    },
+    {
+      "id": "brand",
+      "label": "Brand & print",
+      "pts": "Brand identity · Menus · Signage and print design"
+    },
+    {
+      "id": "setup",
+      "label": "Setup",
+      "pts": "Booking · Gift cards · POS, each scoped separately"
+    }
   ],
   "packages": [
     {
-      "id": "presence", "name": "Presence", "price": "1,499", "kicker": "Stay visible locally",
+      "id": "presence",
+      "name": "Presence",
+      "price": "1,499",
+      "kicker": "Stay visible locally",
       "for": "For businesses that need steady updates and a consistent presence.",
-      "items": ["Website updates and local SEO", "Key business profiles and two Facebook/Instagram posts per week", "Advertising support on agreed channels"]
+      "items": [
+        "Website updates and local SEO",
+        "Key business profiles and two Facebook/Instagram posts per week",
+        "Advertising support on agreed channels"
+      ]
     },
     {
-      "id": "growth", "name": "Growth", "price": "2,999", "kicker": "Recommended for ongoing marketing", "pop": true,
+      "id": "growth",
+      "name": "Growth",
+      "price": "2,999",
+      "kicker": "Recommended for ongoing marketing",
+      "pop": true,
       "for": "For businesses that need regular original content and promotion.",
-      "items": ["Everything in Presence, with more frequent content", "Three posts per week: two reels and one semi-static post, plus three Facebook/Instagram stories", "TikTok content, influencer coordination, customer review support and reporting", "One full-day shoot every two months"]
+      "items": [
+        "Everything in Presence, with more frequent content",
+        "Three posts per week: two reels and one semi-static post, plus three Facebook/Instagram stories",
+        "TikTok content, influencer coordination, customer review support and reporting",
+        "One full-day shoot every two months"
+      ]
     },
     {
-      "id": "performance", "name": "Performance", "price": "5,999", "kicker": "More production and support",
+      "id": "performance",
+      "name": "Performance",
+      "price": "5,999",
+      "kicker": "More production and support",
       "for": "For businesses ready to invest in more content, retention and reporting.",
-      "items": ["Everything in Growth, with one full-day shoot per month", "Retention, brand and partnership work as scoped", "Third-party platform support where relevant", "Ask about Owner Assistant access in your proposal"]
+      "items": [
+        "Everything in Growth, with one full-day shoot per month",
+        "Retention, brand and partnership work as scoped",
+        "Third-party platform support where relevant",
+        "Ask about Owner Assistant access in your proposal"
+      ]
     }
   ]
 }

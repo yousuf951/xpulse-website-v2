@@ -164,15 +164,27 @@ section{padding-block:var(--sec);position:relative}
 .pack.pop .k::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--flame)}
 @media(hover:hover){.pack:hover{transform:translateY(-6px);border-color:var(--fg)}.pack.pop:hover{border-color:var(--flame)}}
 
-/* numbered steps (process) */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(16px,2.4vw,40px);position:relative;border-top:1px solid var(--line2)}
-.steps.three{grid-template-columns:repeat(3,1fr)}
-.steps::after{content:"";position:absolute;left:0;top:-1px;height:2px;background:var(--flame);width:0;transition:width 2.6s var(--ease)}
-.steps.in::after{width:100%}
-.steps li{padding-top:22px;display:flex;flex-direction:column;gap:12px}
-.steps .no{font-family:var(--mono);font-size:12px;color:var(--muted)}
-.steps h3{font-size:clamp(30px,3.4vw,54px);font-weight:500;letter-spacing:-.05em;line-height:1;margin-top:clamp(28px,5vw,80px)}
+/* numbered steps: a stepper. When the list arrives each step lights in turn (its node fills, the rail runs on
+   to the next node, then its words settle in), the way a process actually runs. Afterwards the current step
+   cycles, its timer filling, so the eye keeps moving left to right. */
+.steps{--gap:clamp(16px,2.4vw,40px);--node:46px;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--gap);position:relative}
+.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.steps li::before,.steps li::after{content:"";position:absolute;top:calc(var(--node) / 2);left:calc(var(--node) + 12px);right:calc(12px - var(--gap));height:1px;background:var(--line2)}
+.steps li::after{height:2px;margin-top:-.5px;background:var(--flame);transform:scaleX(0);transform-origin:left;transition:transform .75s cubic-bezier(.65,0,.35,1) calc(var(--k,0) * .9s + .3s)}
+.steps li:last-child::before,.steps li:last-child::after{display:none}
+.steps .no{width:var(--node);height:var(--node);border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--bg);position:relative;z-index:1;transition:background .45s var(--ease) calc(var(--k,0) * .9s),border-color .45s var(--ease) calc(var(--k,0) * .9s),color .45s var(--ease) calc(var(--k,0) * .9s),box-shadow .6s var(--ease)}
+.steps h3{font-size:clamp(28px,3vw,48px);font-weight:500;letter-spacing:-.05em;line-height:1;margin-top:18px}
 .steps p{margin:0;color:var(--muted);font-size:16px;max-width:30ch}
+.steps .tm{display:block;width:min(220px,80%);height:2px;background:var(--line);position:relative;overflow:hidden;margin-top:10px}
+.steps .tm::after{content:"";position:absolute;inset:0;background:var(--flame);transform:scaleX(0);transform-origin:left}
+.steps li.cur .tm::after{animation:tm var(--cycle,3.6s) linear forwards}
+.steps li.cur .no{box-shadow:0 0 0 6px color-mix(in srgb,var(--flame) 20%,transparent)}
+@keyframes tm{to{transform:scaleX(1)}}
+.js .steps h3,.js .steps p,.js .steps .tm{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease) calc(var(--k,0) * .9s + .2s),transform .7s var(--ease) calc(var(--k,0) * .9s + .2s)}
+.steps.in h3,.steps.in p,.steps.in .tm{opacity:1;transform:none}
+.steps.in li::after{transform:scaleX(1)}
+.steps.in .no{background:var(--flame);border-color:var(--flame);color:var(--flame-ink)}
 
 /* questions */
 .faq{max-width:900px;border-top:1px solid var(--line)}
@@ -234,7 +246,7 @@ label.f textarea{min-height:104px;resize:vertical}
 .sent p{color:var(--muted);font-size:14.5px;margin:8px auto 0;max-width:36ch}
 
 /* footer */
-footer{position:relative;overflow:hidden;background:var(--ink);color:#a09d96;border-top:1px solid rgba(255,255,255,.1);padding-block:clamp(56px,7vw,96px) 0;font-size:15px;--fg:#f3f1ec;--line2:rgba(255,255,255,.2)}
+footer{position:relative;overflow:hidden;background:var(--ink);color:#a09d96;border-top:1px solid rgba(255,255,255,.1);padding-block:clamp(56px,7vw,96px) clamp(26px,3vw,36px);font-size:15px;--fg:#f3f1ec;--line2:rgba(255,255,255,.2)}
 footer .container{display:block;position:relative}
 .ft-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px clamp(24px,4vw,64px)}
 .ft-brand .logo{font-size:22px;color:#f3f1ec;margin:0 0 14px}
@@ -249,7 +261,6 @@ footer .socials a:hover{color:var(--flame-ink)}
 .ft-bot{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:clamp(36px,5vw,64px);padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-family:var(--mono);font-size:12px}
 .ft-links{display:flex;gap:20px;flex-wrap:wrap}
 .ft-bot a:hover{color:#f3f1ec}
-.ft-word{font-weight:600;font-size:clamp(72px,24vw,400px);letter-spacing:-.065em;line-height:.8;text-align:center;white-space:nowrap;margin:clamp(28px,5vw,64px) 0 0;color:#f3f1ec;user-select:none;pointer-events:none;height:.66em;overflow:hidden}
 
 /* phone: a bar with the two fastest ways to reach us, shown once the page has scrolled */
 .mbar{display:none}
@@ -261,7 +272,13 @@ footer .socials a:hover{color:var(--flame-ink)}
 @media(max-width:1000px){
  .svclist a{grid-template-columns:36px minmax(0,1fr) 44px}.svclist .pts{grid-column:2;grid-row:2}.svclist .go{grid-row:1;grid-column:3}
  .packs{grid-template-columns:1fr}
- .steps{grid-template-columns:1fr 1fr;gap:0 24px}.steps.three{grid-template-columns:1fr}.steps li{padding-bottom:36px}.steps li:nth-child(n+3){border-top:1px solid var(--line2)}.steps.three li:nth-child(n+2){border-top:1px solid var(--line2)}.steps h3{margin-top:22px}
+ .steps,.steps.three{grid-template-columns:1fr;gap:0}
+ .steps li{padding:0 0 36px calc(var(--node) + 22px);min-height:var(--node)}
+ .steps .no{position:absolute;left:0;top:0}
+ .steps h3{margin-top:6px}
+ .steps li::before,.steps li::after{left:calc(var(--node) / 2);right:auto;top:calc(var(--node) + 8px);bottom:6px;width:1px;height:auto;margin:0}
+ .steps li::after{width:2px;margin-left:-.5px;transform:scaleY(0);transform-origin:top}
+ .steps.in li::after{transform:scaleY(1)}
  .cta .container,.faqwrap{grid-template-columns:1fr}
 }
 @media(max-width:620px){
@@ -270,13 +287,12 @@ footer .socials a:hover{color:var(--flame-ink)}
  .nav{min-height:56px;padding:6px 6px 6px 14px}
  .nav .right>.btn{display:none}
  form.xf{grid-template-columns:1fr}
- .steps{grid-template-columns:1fr}.steps li:nth-child(n+2){border-top:1px solid var(--line2)}
  .mbar{display:flex;gap:8px;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:40;padding:7px;border-radius:999px;background:rgba(16,16,18,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);transform:translateY(160%);transition:transform .5s var(--ease)}
  .mbar.on{transform:none}
  .mbar .btn{flex:1;padding-inline:10px;font-size:14.5px;min-height:46px}
  .mbar .btn-primary{background:#f3f1ec;color:#0a0a0b}
  .mbar .call{background:var(--flame);color:var(--flame-ink);border-color:var(--flame)}
- .ft-word{margin-bottom:84px}
+ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
  .reach a,.reach span{font-size:15px}
 }
 /* moving between pages: the old page fades, the new one settles in; the menu stays put */

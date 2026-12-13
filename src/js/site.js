@@ -36,10 +36,37 @@
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     $$('.rv').forEach(function (e) { io.observe(e); });
-    var so = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); so.unobserve(e.target); } }); }, { threshold: 0.3 });
-    $$('.steps').forEach(function (e) { so.observe(e); });
+  }
+
+  /* steps: number each step, light them in turn when the list arrives, then cycle the current one */
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('.steps').forEach(function (list) {
+    var items = $$('li', list), CYCLE = 3600, cur = -1, timer = 0, paused = false, visible = false;
+    items.forEach(function (li, k) { li.style.setProperty('--k', k); var t = document.createElement('i'); t.className = 'tm'; t.setAttribute('aria-hidden', 'true'); li.appendChild(t); });
+    list.style.setProperty('--cycle', CYCLE + 'ms');
+    function show(i) { items.forEach(function (li, k) { li.classList.toggle('cur', k === i); }); cur = i; }
+    function next() { clearTimeout(timer); if (paused || !visible) return; show((cur + 1) % items.length); timer = setTimeout(next, CYCLE); }
+    list.addEventListener('mouseenter', function () { paused = true; clearTimeout(timer); });
+    list.addEventListener('mouseleave', function () { paused = false; timer = setTimeout(next, 900); });
+    if (!('IntersectionObserver' in window)) { list.classList.add('in'); return; }
+    var started = false;
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible && !started) {
+        started = true; list.classList.add('in');
+        if (!still) timer = setTimeout(next, items.length * 900 + 700);
+      } else if (visible && started && !still && cur >= 0) { timer = setTimeout(next, 600); }
+      else clearTimeout(timer);
+    }, { threshold: 0.35 }).observe(list);
+  });
+
+  /* animated pictures (services page) run only while they are on screen */
+  if ('IntersectionObserver' in window) {
+    var po = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('play', e.isIntersecting); }); }, { threshold: 0.2 });
+    $$('[data-play]').forEach(function (e) { po.observe(e); });
   } else {
-    $$('.rv,.steps').forEach(function (e) { e.classList.add('in'); });
+    $$('.rv').forEach(function (e) { e.classList.add('in'); });
+    $$('[data-play]').forEach(function (e) { e.classList.add('play'); });
   }
 
   /* questions: one open at a time per list */
