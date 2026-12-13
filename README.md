@@ -2,6 +2,8 @@
 
 Draft of xpulsecreative.com: X Pulse content in a studio-style design (ink and paper, Geist, Instrument Serif italic, Geist Mono, one orange accent).
 
+Live preview: https://yousuf951.github.io/xpulse-website-v2/ (rebuilt on every push to main; marked noindex).
+
 Static site, no dependencies, Node 20+.
 
 ```

@@ -21,6 +21,16 @@ const site = JSON.parse(readFileSync(src('site.json'), 'utf8'));
 const C = makeComponents({ site, root });
 
 
+// BASE serves the site from a sub-folder, for a preview such as GitHub Pages (BASE=/xpulse-website-v2).
+// Every root link is prefixed, and the preview is kept out of search results so it never competes with the live site.
+const BASE = (process.env.BASE || '').replace(/\/+$/, '');
+const withBase = (html) => !BASE ? html : html
+  .replace(/(\s(?:href|src|action)=")\/(?!\/)/g, `$1${BASE}/`)
+  .replace(/url\(\/(?!\/)/g, `url(${BASE}/`)
+  .replace(/(\ssrcset=")([^"]+)"/g, (m, a, list) => `${a}${list.replace(/(^|,\s*)\//g, `$1${BASE}/`)}"`)
+  .replace('<meta name="robots" content="noindex">\n', '')
+  .replace('</title>', '</title>\n<meta name="robots" content="noindex, nofollow">');
+
 const hash = (s) => createHash('sha1').update(s).digest('hex').slice(0, 10);
 const minCss = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').replace(/\n+/g, '\n').trim();
 
@@ -134,7 +144,7 @@ for (const file of pages) {
 
   const dest = id === 'index' ? out('index.html') : id === '404' ? out('404.html') : out(id, 'index.html');
   mkdirSync(dirname(dest), { recursive: true });
-  writeFileSync(dest, html);
+  writeFileSync(dest, withBase(html));
   built.push(page);
 }
 
@@ -144,7 +154,7 @@ writeFileSync(out('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 ${listed.map((p) => `  <url><loc>${site.url}${p.path}</loc></url>`).join('\n')}
 </urlset>
 `);
-writeFileSync(out('robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+writeFileSync(out('robots.txt'), BASE ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 
 if (!existsSync(out('404.html'))) throw new Error('src/pages/404.html is missing');
 console.log(`Built ${built.length} pages into dist/: ${built.map((p) => p.path).join('  ')}`);

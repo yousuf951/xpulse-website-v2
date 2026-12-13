@@ -1,0 +1,49 @@
+# On every push to main: check the site, then publish a preview to GitHub Pages
+# (https://yousuf951.github.io/xpulse-website-v2/). The preview is marked noindex so it never
+# competes with xpulsecreative.com in search.
+name: Check and publish preview
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check links, anchors, images and the security policy
+        run: npm run check
+      - name: Build the preview under /xpulse-website-v2
+        run: node scripts/build.mjs
+        env:
+          BASE: /${{ github.event.repository.name }}
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
