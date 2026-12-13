@@ -111,7 +111,8 @@ section{padding-block:var(--sec);position:relative}
 .mnav .btn{margin-top:18px;background:#f3f1ec;color:#0a0a0b}
 .mnav .mtel{display:flex;gap:10px;margin-top:10px}
 .mnav .mtel a{flex:1;display:flex;font-size:14px;font-weight:500;border:1px solid rgba(255,255,255,.2);border-radius:999px;justify-content:center;align-items:center;padding:13px 8px;min-height:48px}
-.mnav .msoc{margin-top:16px;justify-content:center}
+.mnav .msoc{margin-top:16px;justify-content:center;gap:6px;flex-wrap:nowrap}
+.mnav .msoc a{width:38px;height:38px}
 .nav.open .mnav{display:flex;animation:sheet .4s var(--ease)}
 .nav.open .mnav>*{animation:sheet .6s var(--ease) both}
 .nav.open .mnav>:nth-child(2){animation-delay:.03s}.nav.open .mnav>:nth-child(3){animation-delay:.06s}.nav.open .mnav>:nth-child(4){animation-delay:.09s}.nav.open .mnav>:nth-child(5){animation-delay:.12s}.nav.open .mnav>:nth-child(6){animation-delay:.15s}.nav.open .mnav>:nth-child(7){animation-delay:.18s}.nav.open .mnav>:nth-child(8){animation-delay:.22s}.nav.open .mnav>:nth-child(9){animation-delay:.26s}
